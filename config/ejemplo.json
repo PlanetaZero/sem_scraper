@@ -1,0 +1,72 @@
+{
+  "name": "ejemplo-web",
+  "startUrl": "https://ejemplo.com",
+  "type": "spa",
+  "waitUntil": "networkidle2",
+  "timeout": 60000,
+  "maxPages": 50,
+  "autoDiscover": true,
+  
+  "waitStrategy": {
+    "type": "selector",
+    "value": ".main-content",
+    "timeout": 30000
+  },
+  
+  "contentSelector": "main, .content, article",
+  
+  "exclude": [
+    "nav",
+    "header",
+    "footer",
+    ".sidebar",
+    ".ads",
+    ".cookie-banner"
+  ],
+  
+  "includePatterns": [
+    "/documentacion/",
+    "/guia/"
+  ],
+  
+  "excludePatterns": [
+    "/admin/",
+    "/login",
+    "/logout",
+    "\\.pdf$",
+    "\\.jpg$",
+    "\\.png$"
+  ],
+  
+  "routes": [
+    "/pagina-importante",
+    "/otra-pagina"
+  ],
+  
+  "browser": {
+    "headless": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  
+  "output": {
+    "formats": ["markdown", "pdf"],
+    "pdf": {
+      "format": "A4",
+      "printBackground": true,
+      "margin": {
+        "top": "20mm",
+        "right": "20mm",
+        "bottom": "20mm",
+        "left": "20mm"
+      }
+    },
+    "markdown": {
+      "preserveHtml": false,
+      "includeMetadata": true
+    }
+  }
+}
+

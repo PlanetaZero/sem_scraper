@@ -1,0 +1,58 @@
+{
+  "name": "sem_scraper",
+  "version": "3.0.0",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "production": "NODE_ENV=production node backend/server.js",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "pm2:stop": "pm2 stop scraper-web",
+    "pm2:restart": "pm2 restart scraper-web",
+    "pm2:logs": "pm2 logs scraper-web",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:ci": "jest --ci --coverage --maxWorkers=2",
+    "lint": "eslint backend/**/*.js",
+    "lint:fix": "eslint backend/**/*.js --fix",
+    "format": "prettier --write \"backend/**/*.js\"",
+    "format:check": "prettier --check \"backend/**/*.js\"",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "scraping",
+    "playwright",
+    "spa",
+    "pdf",
+    "markdown",
+    "cli",
+    "web-app",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cors": "^2.8.5",
+    "express": "^4.22.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "js-yaml": "^4.1.1",
+    "playwright": "^1.57.0"
+  },
+  "description": "Aplicación completa de scraping con backend y frontend web para SPAs y webs modernas (Playwright)",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.0.0",
+    "eslint": "^8.57.0",
+    "jest": "^30.2.0",
+    "prettier": "^3.2.5",
+    "supertest": "^7.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0 <21.0.0",
+    "npm": ">=10.0.0"
+  }
+}

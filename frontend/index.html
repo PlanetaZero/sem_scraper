@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scraper Web - Herramienta de Scraping</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Scraper Web</h1>
+      <p class="subtitle">Herramienta de scraping para SPAs y webs modernas</p>
+      <div class="warning">
+        ⚠️ <strong>Uso legal:</strong> Esta herramienta es para uso personal e interno únicamente. 
+        Respeta los términos de servicio y derechos de autor de los sitios web.
+      </div>
+    </header>
+
+    <main>
+      <!-- Panel de configuración -->
+      <section class="config-panel">
+        <h2>Configuración del Scraping</h2>
+        
+        <form id="scrapeForm">
+          <div class="form-group">
+            <label for="projectName">Nombre del Proyecto *</label>
+            <input type="text" id="projectName" name="name" required 
+                   placeholder="ej: guies-cliniques" 
+                   value="sem-guies-cliniques">
+          </div>
+
+          <div class="form-group">
+            <label for="startUrl">URL Inicial *</label>
+            <div class="url-input-group">
+              <input type="url" id="startUrl" name="startUrl" required 
+                     placeholder="https://ejemplo.com"
+                     value="https://guiescliniques.sem.gencat.cat/#/INT">
+              <button type="button" id="previewBtn" class="btn-secondary">Vista Previa</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="webType">Tipo de Web</label>
+            <select id="webType" name="type">
+              <option value="spa" selected>SPA (Angular, React, Vue)</option>
+              <option value="html">HTML Tradicional</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Estrategia de Espera</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="waitStrategy" value="minTextLength" checked>
+                Texto mínimo en body
+              </label>
+              <label>
+                <input type="radio" name="waitStrategy" value="selector">
+                Selector CSS
+              </label>
+              <label>
+                <input type="radio" name="waitStrategy" value="time">
+                Tiempo fijo
+              </label>
+            </div>
+            <div id="waitStrategyConfig" class="strategy-config">
+              <input type="number" id="minTextLength" placeholder="Caracteres mínimos" value="1000" style="display: block;">
+              <input type="text" id="selectorValue" placeholder="Selector CSS (ej: .main-content)" style="display: none;">
+              <input type="number" id="timeValue" placeholder="Milisegundos" value="5000" style="display: none;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Formato de Salida</label>
+            <div class="checkbox-group">
+              <label>
+                <input type="checkbox" name="formats" value="markdown" checked>
+                Markdown (.md)
+              </label>
+              <label>
+                <input type="checkbox" name="formats" value="pdf">
+                PDF
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Excluir Elementos</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="exclude" value="header" checked> Header</label>
+              <label><input type="checkbox" name="exclude" value="nav" checked> Nav</label>
+              <label><input type="checkbox" name="exclude" value="footer" checked> Footer</label>
+              <label><input type="checkbox" name="exclude" value="aside"> Aside</label>
+              <label><input type="checkbox" name="exclude" value=".cookie-banner"> Cookie Banner</label>
+              <label><input type="checkbox" name="exclude" value=".ads"> Ads</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="maxPages">Límite de Páginas</label>
+            <input type="number" id="maxPages" name="maxPages" min="1" value="50" placeholder="Sin límite">
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="autoDiscover" checked>
+              Auto-descubrir enlaces internos
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="headless" checked>
+              Modo headless (sin ventana del navegador)
+            </label>
+          </div>
+
+          <button type="submit" id="startBtn" class="btn-primary">
+            🚀 Iniciar Scraping
+          </button>
+        </form>
+      </section>
+
+      <!-- Preview -->
+      <section class="preview-panel" id="previewPanel" style="display: none;">
+        <h2>Vista Previa</h2>
+        <div class="preview-container">
+          <iframe id="previewFrame" src="" frameborder="0"></iframe>
+        </div>
+      </section>
+
+      <!-- Progreso -->
+      <section class="progress-panel" id="progressPanel" style="display: none;">
+        <h2>Progreso del Scraping</h2>
+        <div id="progressLog" class="progress-log"></div>
+        <div class="progress-actions">
+          <button id="downloadBtn" class="btn-primary" style="display: none;">
+            📥 Descargar Resultados (ZIP)
+          </button>
+          <button id="viewFolderBtn" class="btn-secondary" style="display: none;">
+            📁 Ver Carpeta de Salida
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+

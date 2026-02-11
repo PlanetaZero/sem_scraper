@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scraper Web - Herramienta de Scraping</title>
+  <link rel="stylesheet" href="/styles.css">
+  <base href="/">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Scraper Web</h1>
+      <p class="subtitle">Herramienta de scraping para SPAs y webs modernas</p>
+      <div class="warning">
+        ⚠️ <strong>Uso legal:</strong> Esta herramienta es para uso personal e interno únicamente. 
+        Respeta los términos de servicio y derechos de autor de los sitios web.
+      </div>
+    </header>
+
+    <main>
+      <!-- Navegación de pestañas -->
+      <nav class="tab-navigation">
+        <button class="tab-btn active" data-tab="single">🔧 Scraping Individual</button>
+        <button class="tab-btn" data-tab="batch">📦 Importación Masiva</button>
+      </nav>
+
+      <!-- Pestaña: Scraping Individual -->
+      <div id="tab-single" class="tab-content active">
+      <!-- Panel de configuración -->
+      <section class="config-panel">
+        <h2>Configuración del Scraping</h2>
+        
+        <form id="scrapeForm">
+          <div class="form-group">
+            <label for="projectName">Nombre del Proyecto *</label>
+            <input type="text" id="projectName" name="name" required 
+                   placeholder="ej: guies-cliniques" 
+                   value="sem-guies-cliniques">
+          </div>
+
+          <div class="form-group">
+            <label for="startUrl">URL Inicial *</label>
+            <div class="url-input-group">
+              <input type="url" id="startUrl" name="startUrl" required 
+                     placeholder="https://ejemplo.com"
+                     value="https://guiescliniques.sem.gencat.cat/#/INT">
+              <button type="button" id="previewBtn" class="btn-secondary">Vista Previa</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="useUniversal" checked>
+              🚀 Usar Scraper Universal (recomendado)
+            </label>
+            <small style="display: block; margin-top: 5px; color: #666;">
+              Detecta automáticamente el tipo de web y usa la mejor estrategia
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Modo de Funcionamiento</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="mode" value="normal" checked>
+                🔧 Modo Normal (Manual)
+              </label>
+              <label>
+                <input type="radio" name="mode" value="intelligent">
+                🤖 Modo Inteligente (Asistido por IA)
+              </label>
+            </div>
+            <small style="display: block; margin-top: 5px; color: #666;">
+              <strong>Normal:</strong> Tú defines la estrategia<br>
+              <strong>Inteligente:</strong> La IA analiza y recomienda automáticamente
+            </small>
+          </div>
+
+          <div class="form-group" id="webTypeGroup" style="display: none;">
+            <label for="webType">Tipo de Web (solo si scraper universal desactivado)</label>
+            <select id="webType" name="type">
+              <option value="spa" selected>SPA (Angular, React, Vue)</option>
+              <option value="html">HTML Tradicional</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Estrategia de Espera</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="waitStrategy" value="minTextLength" checked>
+                Texto mínimo en body
+              </label>
+              <label>
+                <input type="radio" name="waitStrategy" value="selector">
+                Selector CSS
+              </label>
+              <label>
+                <input type="radio" name="waitStrategy" value="time">
+                Tiempo fijo
+              </label>
+            </div>
+            <div id="waitStrategyConfig" class="strategy-config">
+              <input type="number" id="minTextLength" placeholder="Caracteres mínimos" value="1000" style="display: block;">
+              <input type="text" id="selectorValue" placeholder="Selector CSS (ej: .main-content)" style="display: none;">
+              <input type="number" id="timeValue" placeholder="Milisegundos" value="5000" style="display: none;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Formato de Salida</label>
+            <div class="checkbox-group">
+              <label>
+                <input type="checkbox" name="formats" value="html" checked>
+                HTML Limpio
+              </label>
+              <label>
+                <input type="checkbox" name="formats" value="markdown" checked>
+                Markdown (.md)
+              </label>
+              <label>
+                <input type="checkbox" name="formats" value="pdf">
+                PDF
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="osint" id="osintCheckbox">
+              🔍 Análisis OSINT (FOCA-style)
+            </label>
+            <small style="display: block; margin-top: 5px; color: #666;">
+              Busca documentos, extrae metadatos y genera fingerprinting de la organización
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Excluir Elementos</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="exclude" value="header" checked> Header</label>
+              <label><input type="checkbox" name="exclude" value="nav" checked> Nav</label>
+              <label><input type="checkbox" name="exclude" value="footer" checked> Footer</label>
+              <label><input type="checkbox" name="exclude" value="aside"> Aside</label>
+              <label><input type="checkbox" name="exclude" value=".cookie-banner"> Cookie Banner</label>
+              <label><input type="checkbox" name="exclude" value=".ads"> Ads</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="maxPages">Límite de Páginas</label>
+            <input type="number" id="maxPages" name="maxPages" min="1" value="50" placeholder="Sin límite">
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="autoDiscover" checked>
+              Auto-descubrir enlaces internos
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="headless" checked>
+              Modo headless (sin ventana del navegador)
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>Modo de Lista</label>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="listMode" value="manual" id="listModeManual">
+                📝 Manual (solo URL inicial)
+              </label>
+              <label>
+                <input type="radio" name="listMode" value="auto" id="listModeAuto" checked>
+                🤖 Automático (detecta índices y extrae enlaces)
+              </label>
+              <label>
+                <input type="radio" name="listMode" value="hybrid" id="listModeHybrid">
+                🔄 Híbrido (auto + edición manual)
+              </label>
+            </div>
+            <small style="display: block; margin-top: 5px; color: #666;">
+              <strong>Manual:</strong> Solo scrapea la URL inicial<br>
+              <strong>Automático:</strong> Detecta si es índice y extrae enlaces automáticamente<br>
+              <strong>Híbrido:</strong> Genera lista automática y permite revisión/edición
+            </small>
+          </div>
+
+          <div class="form-group">
+            <button type="button" id="buildListBtn" class="btn-secondary" style="width: 100%;">
+              📋 Construir Lista de Páginas
+            </button>
+          </div>
+
+          <button type="submit" id="startBtn" class="btn-primary">
+            🚀 Iniciar Scraping
+          </button>
+        </form>
+      </section>
+
+      <!-- Panel de Lista de Páginas -->
+      <section class="list-panel" id="listPanel" style="display: none;">
+        <h2>📋 Lista de Páginas a Importar</h2>
+        
+        <div class="list-stats" id="listStats" style="margin-bottom: 15px; padding: 10px; background: #f5f5f5; border-radius: 5px;">
+          <strong>Estadísticas:</strong>
+          <span id="statsText">Cargando...</span>
+        </div>
+
+        <div class="list-actions" style="margin-bottom: 15px;">
+          <button type="button" id="selectAllBtn" class="btn-secondary">✅ Seleccionar Todas</button>
+          <button type="button" id="deselectAllBtn" class="btn-secondary">❌ Deseleccionar Todas</button>
+          <button type="button" id="addUrlBtn" class="btn-secondary">➕ Añadir URL Manual</button>
+          <button type="button" id="closeListBtn" class="btn-secondary">✖️ Cerrar</button>
+        </div>
+
+        <div class="list-container" style="max-height: 500px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; padding: 10px;">
+          <table class="list-table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #f0f0f0; position: sticky; top: 0;">
+                <th style="padding: 8px; text-align: left; width: 30px;">
+                  <input type="checkbox" id="selectAllCheckbox">
+                </th>
+                <th style="padding: 8px; text-align: left;">URL</th>
+                <th style="padding: 8px; text-align: left;">Título</th>
+                <th style="padding: 8px; text-align: center; width: 100px;">Estado</th>
+                <th style="padding: 8px; text-align: center; width: 80px;">Tipo</th>
+              </tr>
+            </thead>
+            <tbody id="listTableBody">
+              <tr>
+                <td colspan="5" style="text-align: center; padding: 20px; color: #999;">
+                  No hay páginas en la lista. Haz clic en "Construir Lista de Páginas" para comenzar.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="list-footer" style="margin-top: 15px;">
+          <button type="button" id="startFromListBtn" class="btn-primary" style="display: none;">
+            🚀 Iniciar Scraping de Páginas Seleccionadas
+          </button>
+        </div>
+      </section>
+
+      <!-- Preview -->
+      <section class="preview-panel" id="previewPanel" style="display: none;">
+        <h2>Vista Previa</h2>
+        <div class="preview-container">
+          <iframe id="previewFrame" src="" frameborder="0"></iframe>
+        </div>
+      </section>
+
+      <!-- Progreso -->
+      <section class="progress-panel" id="progressPanel" style="display: none;">
+        <h2>Progreso del Scraping</h2>
+        
+        <!-- Información de estrategia y tecnologías -->
+        <div id="strategyInfo" class="strategy-info" style="display: none;">
+          <h3>Estrategia y Tecnologías Detectadas</h3>
+          <div id="strategyDetails"></div>
+        </div>
+
+        <div id="osintPanel" style="display: none; margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px; border: 1px solid #ddd;">
+          <h3>🔍 Análisis OSINT</h3>
+          <div id="osintDetails"></div>
+        </div>
+        
+        <div id="progressLog" class="progress-log"></div>
+        <div class="progress-actions">
+          <button id="downloadBtn" class="btn-primary" style="display: none;">
+            📥 Descargar Resultados (ZIP)
+          </button>
+          <button id="viewFolderBtn" class="btn-secondary" style="display: none;">
+            📁 Ver Carpeta de Salida
+          </button>
+        </div>
+      </section>
+      </div>
+
+      <!-- Pestaña: Importación Masiva -->
+      <div id="tab-batch" class="tab-content" style="display: none;">
+        <!-- Panel de Gestión de Fuentes -->
+        <section class="batch-panel">
+          <h2>📦 Importación Masiva de Contenido Web</h2>
+          <p style="margin-bottom: 20px; color: #666;">
+            Importa contenido desde múltiples fuentes simultáneamente. Cada fuente puede tener su propia lista de páginas.
+          </p>
+
+          <!-- Formulario de adición de fuentes -->
+          <div class="batch-form-section">
+            <h3>Añadir Fuentes</h3>
+            
+            <div class="batch-tabs">
+              <button class="batch-tab-btn active" data-batch-tab="single-url">URL Individual</button>
+              <button class="batch-tab-btn" data-batch-tab="paste-list">Pegar Lista</button>
+              <button class="batch-tab-btn" data-batch-tab="upload-file">Subir Archivo</button>
+            </div>
+
+            <!-- Tab: URL Individual -->
+            <div id="batch-tab-single-url" class="batch-tab-content active">
+              <div class="form-group">
+                <label for="batchSingleUrl">URL</label>
+                <input type="url" id="batchSingleUrl" placeholder="https://ejemplo.com" />
+              </div>
+              <div class="form-group">
+                <label for="batchSingleName">Nombre de la Fuente (opcional)</label>
+                <input type="text" id="batchSingleName" placeholder="Nombre descriptivo" />
+              </div>
+              <button type="button" id="addSingleSourceBtn" class="btn-secondary">
+                ➕ Añadir Fuente
+              </button>
+            </div>
+
+            <!-- Tab: Pegar Lista -->
+            <div id="batch-tab-paste-list" class="batch-tab-content" style="display: none;">
+              <div class="form-group">
+                <label for="batchPasteList">
+                  Lista de URLs (una por línea)
+                  <small style="display: block; font-weight: normal; color: #666; margin-top: 5px;">
+                    Pega una URL por línea. Se detectará automáticamente el nombre de cada fuente.
+                  </small>
+                </label>
+                <textarea id="batchPasteList" rows="10" placeholder="https://ejemplo1.com&#10;https://ejemplo2.com&#10;https://ejemplo3.com"></textarea>
+              </div>
+              <button type="button" id="addPasteListBtn" class="btn-secondary">
+                ➕ Añadir Todas las Fuentes
+              </button>
+            </div>
+
+            <!-- Tab: Subir Archivo -->
+            <div id="batch-tab-upload-file" class="batch-tab-content" style="display: none;">
+              <div class="form-group">
+                <label for="batchFileUpload">
+                  Archivo .txt o .csv
+                  <small style="display: block; font-weight: normal; color: #666; margin-top: 5px;">
+                    Formato: una URL por línea. CSV: primera columna = URL, segunda columna = Nombre (opcional)
+                  </small>
+                </label>
+                <input type="file" id="batchFileUpload" accept=".txt,.csv" />
+                <div id="batchFilePreview" style="margin-top: 10px; padding: 10px; background: #f5f5f5; border-radius: 5px; display: none;">
+                  <strong>Vista previa:</strong>
+                  <div id="batchFilePreviewContent" style="margin-top: 5px; max-height: 150px; overflow-y: auto;"></div>
+                </div>
+              </div>
+              <button type="button" id="addFileSourcesBtn" class="btn-secondary" style="display: none;">
+                ➕ Añadir Fuentes del Archivo
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista de fuentes añadidas -->
+          <div class="sources-list-section" style="margin-top: 30px;">
+            <h3>Fuentes Añadidas <span id="sourcesCount" style="font-size: 0.8em; color: #666;">(0)</span></h3>
+            <div id="sourcesList" class="sources-list">
+              <p style="text-align: center; color: #999; padding: 40px;">
+                No hay fuentes añadidas. Añade al menos una fuente para continuar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Configuración global -->
+          <div class="batch-config-section" style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+            <h3>Configuración Global</h3>
+            
+            <div class="form-group">
+              <label>Modo de Lista por Fuente</label>
+              <div class="radio-group">
+                <label>
+                  <input type="radio" name="batchListMode" value="auto" checked>
+                  🤖 Automático (detecta índices y extrae enlaces)
+                </label>
+                <label>
+                  <input type="radio" name="batchListMode" value="hybrid">
+                  🔄 Híbrido (auto + edición manual por fuente)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Formato de Salida</label>
+              <div class="checkbox-group">
+                <label><input type="checkbox" name="batchFormats" value="html" checked> HTML</label>
+                <label><input type="checkbox" name="batchFormats" value="markdown" checked> Markdown</label>
+                <label><input type="checkbox" name="batchFormats" value="pdf"> PDF</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="batchConcurrency">Concurrencia (navegadores simultáneos)</label>
+              <input type="number" id="batchConcurrency" min="1" max="5" value="2" />
+              <small style="display: block; margin-top: 5px; color: #666;">
+                Número de fuentes que se procesarán simultáneamente
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="batchHeadless" checked>
+                Modo headless (sin ventana del navegador)
+              </label>
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="batch-actions" style="margin-top: 30px; display: flex; gap: 10px;">
+            <button type="button" id="buildAllListsBtn" class="btn-secondary" disabled>
+              📋 Construir Listas para Todas las Fuentes
+            </button>
+            <button type="button" id="startBatchBtn" class="btn-primary" disabled>
+              🚀 Iniciar Scraping por Lotes
+            </button>
+            <button type="button" id="clearAllSourcesBtn" class="btn-secondary">
+              🗑️ Limpiar Todas las Fuentes
+            </button>
+          </div>
+        </section>
+
+        <!-- Panel de Listas por Fuente -->
+        <section class="source-lists-panel" id="sourceListsPanel" style="display: none; margin-top: 30px;">
+          <h2>📋 Listas de Páginas por Fuente</h2>
+          <div id="sourceListsContainer"></div>
+        </section>
+
+        <!-- Panel de Progreso Agregado -->
+        <section class="batch-progress-panel" id="batchProgressPanel" style="display: none; margin-top: 30px;">
+          <h2>📊 Progreso Agregado del Scraping por Lotes</h2>
+          
+          <div class="batch-stats" style="margin-bottom: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+              <div>
+                <strong>Fuentes Total:</strong>
+                <span id="batchStatsTotal">0</span>
+              </div>
+              <div>
+                <strong>Completadas:</strong>
+                <span id="batchStatsCompleted" style="color: #4caf50;">0</span>
+              </div>
+              <div>
+                <strong>En Proceso:</strong>
+                <span id="batchStatsActive" style="color: #ff9800;">0</span>
+              </div>
+              <div>
+                <strong>Con Error:</strong>
+                <span id="batchStatsError" style="color: #f44336;">0</span>
+              </div>
+              <div>
+                <strong>Pendientes:</strong>
+                <span id="batchStatsPending">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="batch-progress-log-container">
+            <div id="batchProgressLog" class="batch-progress-log"></div>
+          </div>
+
+          <div class="batch-progress-actions" style="margin-top: 20px;">
+            <button id="batchDownloadBtn" class="btn-primary" style="display: none;">
+              📥 Descargar Todo (ZIP Global)
+            </button>
+            <button id="batchStopBtn" class="btn-secondary" style="display: none;">
+              ⏹️ Detener Scraping
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+

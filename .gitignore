@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+package-lock.json
+
+# Output del scraping
+output/
+
+# Logs
+*.log
+npm-debug.log*
+logs/*.log
+!logs/.gitkeep
+
+# Variables de entorno
+.env
+.env.local
+.env.production
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Archivos de configuración local (opcional)
+# config/local-*.json
+

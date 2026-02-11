@@ -1,0 +1,62 @@
+{
+  "name": "sem-guies-cliniques",
+  "startUrl": "https://guiescliniques.sem.gencat.cat/#/INT",
+  "type": "spa",
+  "waitUntil": "networkidle2",
+  "timeout": 60000,
+  "maxPages": 100,
+  "autoDiscover": true,
+  
+  "waitStrategy": {
+    "type": "function",
+    "value": "document.body.innerText.length > 1000 && !document.body.innerText.includes('Please enable JavaScript')",
+    "timeout": 60000
+  },
+  
+  "contentSelector": "body",
+  
+  "exclude": [
+    "nav",
+    "header",
+    "footer",
+    ".cookie-banner",
+    ".ads"
+  ],
+  
+  "excludePatterns": [
+    "/admin/",
+    "/login",
+    "/logout",
+    "\\.pdf$",
+    "\\.jpg$",
+    "\\.png$",
+    "\\.gif$"
+  ],
+  
+  "browser": {
+    "headless": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  
+  "output": {
+    "formats": ["markdown", "pdf"],
+    "pdf": {
+      "format": "A4",
+      "printBackground": true,
+      "margin": {
+        "top": "20mm",
+        "right": "20mm",
+        "bottom": "20mm",
+        "left": "20mm"
+      }
+    },
+    "markdown": {
+      "preserveHtml": false,
+      "includeMetadata": true
+    }
+  }
+}
+
